@@ -887,5 +887,6 @@
       animateRain();
     };
   </script>
-</body>
+</body> <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
+<script>document.addEventListener('pointerdown',()=>{const a=document.getElementById('bgMusic');a.volume=0.5;a.play().catch(()=>{});},{once:true});</script>
 </html>
