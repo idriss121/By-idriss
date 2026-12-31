@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2:53 pm</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Refined Typography: Cormorant Garamond (serif) & Inter / Noto Naskh Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================================
+       Design Tokens: Cinematic Rainy Winter Night
+       ========================================================================= */
+    :root {
+      --night-deep: #070b11;
+      --night-mid: #0d1520;
+      --night-slate: #162231;
+      --text-ivory: #f6f1e8;
+      --text-mist: #bdd0e2;
+      --accent-amber: #ebbf80;
+      --accent-gold: #d9a760;
+      --msg-blur: 18px;
+      --msg-opacity: 0.42;
+      --msg-contrast: 0.72;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+      background-color: var(--night-deep);
+      color: var(--text-ivory);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .font-serif-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-arabic { font-family: 'Noto Naskh Arabic', 'Inter', sans-serif; }
+
+    /* -------------------------------------------------------------------------
+       Layer 1: Parallax Rainy Night Background with Drifting Street-Light Bokeh
+       ------------------------------------------------------------------------- */
+    .scene-bg {
+      position: fixed;
+      inset: -24px;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(235, 191, 128, 0.14) 0%, transparent 48%),
+        radial-gradient(circle at 78% 82%, rgba(92, 138, 181, 0.14) 0%, transparent 52%),
+        linear-gradient(165deg, var(--night-deep) 0%, var(--night-mid) 48%, var(--night-slate) 100%);
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      overflow: hidden;
+    }
+
+    .bokeh-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(42px);
+      opacity: 0.42;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: bokehDrift var(--dur, 18s) ease-in-out infinite alternate;
+    }
+
+    @keyframes bokehDrift {
+      0% { transform: translate3d(0, 0, 0) scale(0.92); opacity: var(--op-a, 0.28); }
+      50% { transform: translate3d(var(--dx, 28px), var(--dy, -18px), 0) scale(1.08); opacity: var(--op-b, 0.52); }
+      100% { transform: translate3d(calc(var(--dx, 28px) * -0.6), calc(var(--dy, -18px) * -0.8), 0) scale(0.96); opacity: var(--op-a, 0.3); }
+    }
+
+    /* -------------------------------------------------------------------------
+       Layer 2: Illuminated Message Behind the Foggy Glass (Dynamic Heavy Blur)
+       ------------------------------------------------------------------------- */
+    .message-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 22px;
+      pointer-events: none;
+      filter: blur(var(--msg-blur)) contrast(var(--msg-contrast));
+      opacity: var(--msg-opacity);
+      transition: filter 0.32s ease-out, opacity 0.42s ease-out;
+      will-change: filter, opacity;
+    }
+
+    .message-layer.is-sharp {
+      filter: blur(0px) contrast(1);
+      opacity: 1;
+      transition: filter 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+    }
+
+    .message-card {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      padding: 36px 28px 34px;
+      border-radius: 24px;
+      background: rgba(11, 18, 28, 0.46);
+      border: 1px solid rgba(246, 241, 232, 0.14);
+      box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.48),
+        0 0 60px rgba(235, 191, 128, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      text-align: center;
+    }
+
+    .timestamp-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: rgba(7, 11, 17, 0.56);
+      border: 1px solid rgba(235, 191, 128, 0.28);
+    }
+
+    .timestamp-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--accent-amber);
+      box-shadow: 0 0 10px rgba(235, 191, 128, 0.85);
+      animation: dotPulse 3.4s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 0.55; transform: scale(0.88); }
+      50% { opacity: 1; transform: scale(1.14); }
+    }
+
+    .hairline-divider {
+      width: 54px;
+      height: 1px;
+      margin: 22px auto;
+      background: linear-gradient(90deg, transparent, rgba(235, 191, 128, 0.55), transparent);
+    }
+
+    /* -------------------------------------------------------------------------
+       Layer 3: High-DPI Procedural Condensation / Fog Canvas
+       ------------------------------------------------------------------------- */
+    #fogCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+      touch-action: none;
+      cursor: crosshair;
+      transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity;
+    }
+
+    #fogCanvas.is-cleared {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Subtle Condensation Breathing Shimmer */
+    .condensation-shimmer {
+      position: fixed;
+      inset: 0;
+      z-index: 11;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.06) 0%, transparent 48%),
+        radial-gradient(circle at 72% 78%, rgba(235, 191, 128, 0.05) 0%, transparent 52%);
+      animation: steamBreath 8s ease-in-out infinite alternate;
+      transition: opacity 0.9s ease;
+    }
+
+    .condensation-shimmer.is-cleared {
+      opacity: 0;
+    }
+
+    @keyframes steamBreath {
+      0% { opacity: 0.55; }
+      100% { opacity: 1; }
+    }
+
+    /* -------------------------------------------------------------------------
+       Layer 4: High-DPI Physics-Based Raindrops Canvas
+       ------------------------------------------------------------------------- */
+    #rainCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 14;
+      pointer-events: none;
+    }
+
+    /* Subtle Outer Window Frame Vignette */
+    .window-frame {
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      pointer-events: none;
+      box-shadow:
+        inset 0 0 0 10px rgba(6, 10, 15, 0.85),
+        inset 0 0 90px rgba(4, 7, 12, 0.72),
+        inset 0 0 22px rgba(2, 4, 8, 0.9);
+    }
+
+    /* Ambient Wipe Hint Pill */
+    .wipe-hint {
+      position: fixed;
+      bottom: 86px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      pointer-events: none;
+      opacity: 0;
+      animation: hintFadeIn 1.3s ease 0.5s forwards;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .wipe-hint.is-hidden {
+      opacity: 0 !important;
+      animation: none;
+      transform: translate(-50%, 10px);
+    }
+
+    @keyframes hintFadeIn {
+      from { opacity: 0; transform: translate(-50%, 8px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    .wipe-hint-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 20px;
+      border-radius: 9999px;
+      background: rgba(10, 16, 24, 0.58);
+      border: 1px solid rgba(246, 241, 232, 0.24);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
+      white-space: nowrap;
+    }
+
+    /* -------------------------------------------------------------------------
+       Layer 5: Minimal Frosted Floating Controls (Sound & Re-fog)
+       ------------------------------------------------------------------------- */
+    .control-pill {
+      position: fixed;
+      bottom: 22px;
+      z-index: 24;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 15px;
+      border-radius: 9999px;
+      background: rgba(12, 18, 28, 0.58);
+      border: 1px solid rgba(246, 241, 232, 0.22);
+      color: var(--text-ivory);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease, color 0.25s ease;
+    }
+
+    .control-pill:hover {
+      background: rgba(20, 30, 44, 0.82);
+      border-color: rgba(235, 191, 128, 0.42);
+    }
+
+    .control-pill:active {
+      transform: scale(0.95);
+    }
+
+    .sound-btn { left: 20px; }
+    .sound-btn.is-on {
+      border-color: rgba(235, 191, 128, 0.58);
+      color: var(--accent-amber);
+    }
+
+    .refog-btn {
+      right: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.45s ease, transform 0.45s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .refog-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Layer 1: Parallax Rainy Night Background with Drifting Street-Light Bokeh -->
+  <div id="sceneBg" class="scene-bg" aria-hidden="true">
+    <div class="bokeh-orb" style="width: 260px; height: 260px; top: 8%; left: 10%; background: radial-gradient(circle, rgba(235, 191, 128, 0.85), rgba(217, 167, 96, 0.15) 70%); --dur: 17s; --dx: 32px; --dy: 22px; --op-a: 0.24; --op-b: 0.44;"></div>
+    <div class="bokeh-orb" style="width: 320px; height: 320px; top: 24%; right: -4%; background: radial-gradient(circle, rgba(217, 167, 96, 0.78), rgba(168, 118, 52, 0.12) 72%); --dur: 21s; --dx: -28px; --dy: 26px; --op-a: 0.2; --op-b: 0.38;"></div>
+    <div class="bokeh-orb" style="width: 220px; height: 220px; bottom: 18%; left: 6%; background: radial-gradient(circle, rgba(122, 178, 192, 0.65), rgba(62, 112, 128, 0.1) 70%); --dur: 19s; --dx: 24px; --dy: -24px; --op-a: 0.18; --op-b: 0.34;"></div>
+    <div class="bokeh-orb" style="width: 190px; height: 190px; bottom: 10%; right: 14%; background: radial-gradient(circle, rgba(196, 98, 92, 0.58), rgba(132, 48, 46, 0.1) 70%); --dur: 23s; --dx: -22px; --dy: -18px; --op-a: 0.16; --op-b: 0.32;"></div>
+    <div class="bokeh-orb" style="width: 150px; height: 150px; top: 52%; left: 42%; background: radial-gradient(circle, rgba(235, 191, 128, 0.72), transparent 72%); --dur: 15s; --dx: 18px; --dy: -20px; --op-a: 0.16; --op-b: 0.32;"></div>
+  </div>
+
+  <!-- Layer 2: Illuminated Message Behind the Foggy Glass -->
+  <main id="messageLayer" class="message-layer" aria-label="Window message">
+    <article class="message-card">
+      <!-- Timestamp Badge -->
+      <div class="timestamp-badge">
+        <span class="timestamp-dot" aria-hidden="true"></span>
+        <span class="font-serif-editorial text-[15px] tracking-[0.16em] text-[#ebbf80] lowercase">
+          2:53 pm
+        </span>
+      </div>
+
+      <!-- Thin Hairline Divider -->
+      <div class="hairline-divider" aria-hidden="true"></div>
+
+      <!-- Exact Verbatim Message -->
+      <p class="text-[15.5px] sm:text-[16px] font-light leading-[1.92] tracking-[0.01em] text-[#f6f1e8] max-w-[33ch] mx-auto">
+        bentili taeba wala bik hejaa …j espère tfout l periode hedi w tqt mtkhemich yesr heja matstehl w heja ma doum …yhlha raby …happy new year ❤️
+      </p>
+
+      <!-- Delicate Lyric Quote Divider -->
+      <div class="w-10 h-px bg-[#f6f1e8]/22 mx-auto my-6" aria-hidden="true"></div>
+
+      <!-- Italic Serif Lyric Quote -->
+      <p class="font-serif-editorial italic text-[15px] sm:text-[16px] leading-[1.6] tracking-[0.02em] text-[#bdd0e2] max-w-[28ch] mx-auto">
+        “People can go from people you know to people you don’t.”
+      </p>
+    </article>
+  </main>
+
+  <!-- Layer 3: High-DPI Procedural Condensation / Fog Canvas -->
+  <canvas id="fogCanvas" aria-label="Foggy glass surface. Swipe to wipe clean."></canvas>
+  <div id="condensationShimmer" class="condensation-shimmer" aria-hidden="true"></div>
+
+  <!-- Ambient Wipe Hint Pill -->
+  <div id="wipeHint" class="wipe-hint" aria-hidden="true">
+    <div class="wipe-hint-pill">
+      <span class="font-arabic text-[12.5px] font-normal text-[#f6f1e8]">
+        امسح الضباب
+      </span>
+      <span class="opacity-45">•</span>
+      <span class="text-[10px] font-light tracking-[0.16em] uppercase text-[#ebbf80]">
+        Wipe the glass
+      </span>
+    </div>
+  </div>
+
+  <!-- Layer 4: High-DPI Physics-Based Raindrops Canvas -->
+  <canvas id="rainCanvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Outer Window Frame Vignette -->
+  <div class="window-frame" aria-hidden="true"></div>
+
+  <!-- Layer 5: Minimal Frosted Floating Controls -->
+  <button type="button" id="soundBtn" class="control-pill sound-btn" aria-label="Toggle rain sound" aria-pressed="false">
+    <svg id="soundIconOff" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+    <svg id="soundIconOn" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+    <span class="text-[10px] tracking-[0.14em] uppercase opacity-95">Rain</span>
+  </button>
+
+  <button type="button" id="refogBtn" class="control-pill refog-btn" aria-label="Re-fog the glass">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+      <path d="M3 3v5h5"></path>
+    </svg>
+    <span class="font-arabic text-[12px]">إعادة الضباب</span>
+    <span class="opacity-45">•</span>
+    <span class="text-[10px] tracking-[0.12em] uppercase opacity-90">Re-fog</span>
+  </button>
+
+  <script>
+    // =========================================================================
+    // DOM Elements & Shared Viewport State
+    // =========================================================================
+    const sceneBg = document.getElementById('sceneBg');
+    const messageLayer = document.getElementById('messageLayer');
+    const fogCanvas = document.getElementById('fogCanvas');
+    const fogCtx = fogCanvas.getContext('2d', { willReadFrequently: true });
+    const condensationShimmer = document.getElementById('condensationShimmer');
+    const rainCanvas = document.getElementById('rainCanvas');
+    const rainCtx = rainCanvas.getContext('2d');
+    const wipeHint = document.getElementById('wipeHint');
+    const soundBtn = document.getElementById('soundBtn');
+    const soundIconOff = document.getElementById('soundIconOff');
+    const soundIconOn = document.getElementById('soundIconOn');
+    const refogBtn = document.getElementById('refogBtn');
+
+    let vw = 0;
+    let vh = 0;
+    let dpr = 1;
+
+    // Wipe state
+    let isDrawing = false;
+    let isCleared = false;
+    let hasStartedWiping = false;
+    let pts = [];
+    let moveCounter = 0;
+
+    // Rain state
+    let activeDrops = [];
+    let edgeBeads = [];
+
+    // Subtle parallax target
+    let targetPx = 0;
+    let targetPy = 0;
+
+    // =========================================================================
+    // 1. Optional Web Audio API Synthesized Rain Sound (Muted by Default)
+    // =========================================================================
+    let rainAudioCtx = null;
+    let rainGain = null;
+    let isSoundOn = false;
+
+    function toggleRainSound() {
+      try {
+        if (!rainAudioCtx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          rainAudioCtx = new AudioCtx();
+
+          const bufferSize = rainAudioCtx.sampleRate * 2;
+          const noiseBuffer = rainAudioCtx.createBuffer(1, bufferSize, rainAudioCtx.sampleRate);
+          const output = noiseBuffer.getChannelData(0);
+
+          // Pink-ish rain noise filter
+          let b0 = 0, b1 = 0, b2 = 0;
+          for (let i = 0; i < bufferSize; i++) {
+            const white = Math.random() * 2 - 1;
+            b0 = 0.997 * b0 + white * 0.029;
+            b1 = 0.985 * b1 + white * 0.032;
+            b2 = 0.950 * b2 + white * 0.048;
+            output[i] = (b0 + b1 + b2 + white * 0.015) * 0.48;
+          }
+
+          const noiseSource = rainAudioCtx.createBufferSource();
+          noiseSource.buffer = noiseBuffer;
+          noiseSource.loop = true;
+
+          const lowpass = rainAudioCtx.createBiquadFilter();
+          lowpass.type = 'lowpass';
+          lowpass.frequency.value = 960;
+
+          rainGain = rainAudioCtx.createGain();
+          rainGain.gain.value = 0.0001;
+
+          noiseSource.connect(lowpass);
+          lowpass.connect(rainGain);
+          rainGain.connect(rainAudioCtx.destination);
+          noiseSource.start(0);
+        }
+
+        if (rainAudioCtx.state === 'suspended') {
+          rainAudioCtx.resume().catch(() => {});
+        }
+
+        isSoundOn = !isSoundOn;
+        rainGain.gain.cancelScheduledValues(rainAudioCtx.currentTime);
+        rainGain.gain.setTargetAtTime(isSoundOn ? 0.3 : 0.0001, rainAudioCtx.currentTime, 0.25);
+
+        soundBtn.classList.toggle('is-on', isSoundOn);
+        soundBtn.setAttribute('aria-pressed', String(isSoundOn));
+        soundIconOff.classList.toggle('hidden', isSoundOn);
+        soundIconOn.classList.toggle('hidden', !isSoundOn);
+      } catch (_) {}
+    }
+
+    soundBtn.addEventListener('click', toggleRainSound);
+
+    // =========================================================================
+    // 2. Canvas Sizing & High-DPI Setup
+    // =========================================================================
+    function resizeAll() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      vw = window.innerWidth;
+      vh = window.innerHeight;
+
+      fogCanvas.width = Math.floor(vw * dpr);
+      fogCanvas.height = Math.floor(vh * dpr);
+      fogCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      rainCanvas.width = Math.floor(vw * dpr);
+      rainCanvas.height = Math.floor(vh * dpr);
+      rainCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (!isCleared) {
+        generateCondensationTexture();
+      }
+      initEdgeBeads();
+      initActiveDrops();
+    }
+
+    // =========================================================================
+    // 3. Procedural Dense Frost / Steam Condensation Layer (0.96 - 0.99 Opacity)
+    // =========================================================================
+    function generateCondensationTexture() {
+      fogCtx.globalCompositeOperation = 'source-over';
+      fogCtx.clearRect(0, 0, vw, vh);
+
+      // Dense cold-glass condensation gradient so message is completely unreadable
+      const base = fogCtx.createLinearGradient(0, 0, 0, vh);
+      base.addColorStop(0, 'rgba(176, 192, 208, 0.985)');
+      base.addColorStop(0.5, 'rgba(154, 172, 190, 0.97)');
+      base.addColorStop(1, 'rgba(130, 148, 168, 0.99)');
+      fogCtx.fillStyle = base;
+      fogCtx.fillRect(0, 0, vw, vh);
+
+      // Organic frosted cloud patches
+      for (let i = 0; i < 28; i++) {
+        const cx = Math.random() * vw;
+        const cy = Math.random() * vh;
+        const radius = Math.min(vw, vh) * (0.18 + Math.random() * 0.34);
+        const cloud = fogCtx.createRadialGradient(cx, cy, radius * 0.08, cx, cy, radius);
+        cloud.addColorStop(0, 'rgba(228, 236, 245, 0.22)');
+        cloud.addColorStop(0.55, 'rgba(204, 218, 232, 0.1)');
+        cloud.addColorStop(1, 'rgba(204, 218, 232, 0)');
+        fogCtx.fillStyle = cloud;
+        fogCtx.beginPath();
+        fogCtx.arc(cx, cy, radius, 0, Math.PI * 2);
+        fogCtx.fill();
+      }
+
+      // Micro-noise condensation grain for tactile glass realism
+      const grainCount = Math.min(2800, Math.floor((vw * vh) / 280));
+      for (let i = 0; i < grainCount; i++) {
+        const gx = Math.random() * vw;
+        const gy = Math.random() * vh;
+        const gr = Math.random() * 1.35 + 0.3;
+        fogCtx.fillStyle = Math.random() > 0.45
+          ? `rgba(255, 255, 255, ${0.06 + Math.random() * 0.12})`
+          : `rgba(92, 112, 134, ${0.05 + Math.random() * 0.08})`;
+        fogCtx.beginPath();
+        fogCtx.arc(gx, gy, gr, 0, Math.PI * 2);
+        fogCtx.fill();
+      }
+    }
+
+    // Soft feathered wipe stroke with Bezier interpolation
+    function eraseSoftCircle(x, y, radius, alpha = 0.85) {
+      fogCtx.save();
+      fogCtx.globalCompositeOperation = 'destination-out';
+      const g = fogCtx.createRadialGradient(x, y, radius * 0.18, x, y, radius);
+      g.addColorStop(0, `rgba(0, 0, 0, ${alpha})`);
+      g.addColorStop(0.62, `rgba(0, 0, 0, ${alpha * 0.65})`);
+      g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      fogCtx.fillStyle = g;
+      fogCtx.beginPath();
+      fogCtx.arc(x, y, radius, 0, Math.PI * 2);
+      fogCtx.fill();
+      fogCtx.restore();
+    }
+
+    function wipeSegment(p0, p1, p2) {
+      const steps = 14;
+      const wipeRadius = Math.min(48, Math.max(32, vw * 0.09));
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const inv = 1 - t;
+        const x = inv * inv * p0.x + 2 * inv * t * p1.x + t * t * p2.x;
+        const y = inv * inv * p0.y + 2 * inv * t * p1.y + t * t * p2.y;
+        eraseSoftCircle(x, y, wipeRadius, 0.86);
+      }
+
+      // Occasionally spawn a small drip bead along wiped strokes
+      if (Math.random() > 0.78 && activeDrops.length < 48) {
+        activeDrops.push(createDrop(p2.x, p2.y, true));
+      }
+    }
+
+    function checkCenterCleared() {
+      if (isCleared) return;
+
+      const boxW = Math.floor(vw * 0.68 * dpr);
+      const boxH = Math.floor(vh * 0.52 * dpr);
+      const sx = Math.floor((fogCanvas.width - boxW) / 2);
+      const sy = Math.floor((fogCanvas.height - boxH) / 2);
+
+      try {
+        const data = fogCtx.getImageData(sx, sy, boxW, boxH).data;
+        let cleared = 0;
+        let total = 0;
+        const stride = 24;
+
+        for (let i = 3; i < data.length; i += 4 * stride) {
+          total++;
+          if (data[i] < 105) cleared++;
+        }
+
+        const ratio = total > 0 ? cleared / total : 0;
+
+        // Dynamically reduce heavy blur as the user wipes the condensation
+        const blurPx = Math.max(0, 18 * (1 - ratio / 0.55));
+        const opacityVal = Math.min(1, 0.42 + (ratio / 0.55) * 0.58);
+        const contrastVal = Math.min(1, 0.72 + (ratio / 0.55) * 0.28);
+
+        messageLayer.style.setProperty('--msg-blur', `${blurPx.toFixed(1)}px`);
+        messageLayer.style.setProperty('--msg-opacity', opacityVal.toFixed(2));
+        messageLayer.style.setProperty('--msg-contrast', contrastVal.toFixed(2));
+
+        if (ratio >= 0.55) {
+          clearAllFog();
+        }
+      } catch (_) {}
+    }
+
+    function clearAllFog() {
+      isCleared = true;
+      fogCanvas.classList.add('is-cleared');
+      condensationShimmer.classList.add('is-cleared');
+      messageLayer.classList.add('is-sharp');
+      messageLayer.style.setProperty('--msg-blur', '0px');
+      messageLayer.style.setProperty('--msg-opacity', '1');
+      messageLayer.style.setProperty('--msg-contrast', '1');
+      wipeHint.classList.add('is-hidden');
+      refogBtn.classList.add('is-visible');
+    }
+
+    function refogAll() {
+      isCleared = false;
+      hasStartedWiping = false;
+      moveCounter = 0;
+      pts = [];
+      messageLayer.classList.remove('is-sharp');
+      messageLayer.style.setProperty('--msg-blur', '18px');
+      messageLayer.style.setProperty('--msg-opacity', '0.42');
+      messageLayer.style.setProperty('--msg-contrast', '0.72');
+      fogCanvas.classList.remove('is-cleared');
+      condensationShimmer.classList.remove('is-cleared');
+      refogBtn.classList.remove('is-visible');
+      wipeHint.classList.remove('is-hidden');
+      generateCondensationTexture();
+    }
+
+    refogBtn.addEventListener('click', refogAll);
+
+    // Pointer Events for Seamless Mobile Touch & Desktop Mouse Wiping
+    function updateParallax(x, y) {
+      targetPx = ((x / vw) - 0.5) * -18;
+      targetPy = ((y / vh) - 0.5) * -14;
+      sceneBg.style.transform = `translate3d(${targetPx.toFixed(1)}px, ${targetPy.toFixed(1)}px, 0)`;
+    }
+
+    fogCanvas.addEventListener('pointerdown', (e) => {
+      if (isCleared) return;
+      isDrawing = true;
+      fogCanvas.setPointerCapture?.(e.pointerId);
+
+      if (!hasStartedWiping) {
+        hasStartedWiping = true;
+        wipeHint.classList.add('is-hidden');
+        refogBtn.classList.add('is-visible');
+      }
+
+      const pt = { x: e.clientX, y: e.clientY };
+      pts = [pt, pt];
+      eraseSoftCircle(pt.x, pt.y, Math.min(46, Math.max(30, vw * 0.085)), 0.88);
+      updateParallax(pt.x, pt.y);
+    });
+
+    fogCanvas.addEventListener('pointermove', (e) => {
+      updateParallax(e.clientX, e.clientY);
+      if (!isDrawing || isCleared) return;
+
+      const pt = { x: e.clientX, y: e.clientY };
+      pts.push(pt);
+      if (pts.length >= 3) {
+        const len = pts.length;
+        const p0 = {
+          x: (pts[len - 3].x + pts[len - 2].x) / 2,
+          y: (pts[len - 3].y + pts[len - 2].y) / 2
+        };
+        const p1 = pts[len - 2];
+        const p2 = {
+          x: (pts[len - 2].x + pts[len - 1].x) / 2,
+          y: (pts[len - 2].y + pts[len - 1].y) / 2
+        };
+        wipeSegment(p0, p1, p2);
+      }
+
+      moveCounter++;
+      if (moveCounter % 6 === 0) {
+        checkCenterCleared();
+      }
+    });
+
+    function endWipe(e) {
+      if (!isDrawing) return;
+      isDrawing = false;
+      fogCanvas.releasePointerCapture?.(e.pointerId);
+      pts = [];
+      checkCenterCleared();
+    }
+
+    fogCanvas.addEventListener('pointerup', endWipe);
+    fogCanvas.addEventListener('pointercancel', endWipe);
+
+    // =========================================================================
+    // 4. Physics-Based Raindrops (3 Sizes: Edge Micro-Beads, Medium, Heavy)
+    // =========================================================================
+    function initEdgeBeads() {
+      const count = Math.min(95, Math.floor(vw / 5));
+      edgeBeads = Array.from({ length: count }, () => {
+        const side = Math.floor(Math.random() * 4);
+        let x, y;
+        if (side === 0) { x = Math.random() * vw; y = Math.random() * 75; }
+        else if (side === 1) { x = Math.random() * vw; y = vh - Math.random() * 75; }
+        else if (side === 2) { x = Math.random() * 55; y = Math.random() * vh; }
+        else { x = vw - Math.random() * 55; y = Math.random() * vh; }
+        return {
+          x,
+          y,
+          r: 0.9 + Math.random() * 1.9,
+          tintWarm: Math.random() > 0.35
+        };
+      });
+    }
+
+    function createDrop(x, y, fromWipe = false) {
+      const isHeavy = !fromWipe && Math.random() > 0.7;
+      const r = fromWipe
+        ? (1.7 + Math.random() * 1.8)
+        : isHeavy
+          ? (3.5 + Math.random() * 2.1)
+          : (1.9 + Math.random() * 1.7);
+
+      return {
+        x: x ?? Math.random() * vw,
+        y: y ?? -Math.random() * vh * 0.4,
+        r,
+        isHeavy,
+        vy: 0,
+        maxSpeed: isHeavy ? (2.9 + Math.random() * 2.1) : (1.05 + Math.random() * 1.45),
+        phase: Math.random() * Math.PI * 2,
+        pauseTimer: fromWipe ? 8 : Math.floor(Math.random() * 70),
+        tintWarm: Math.random() > 0.3,
+        trail: [],
+        fromWipe
+      };
+    }
+
+    function initActiveDrops() {
+      const count = Math.min(32, Math.max(16, Math.floor(vw / 32)));
+      activeDrops = Array.from({ length: count }, () =>
+        createDrop(Math.random() * vw, Math.random() * vh, false)
+      );
+    }
+
+    function drawRealisticDrop(ctx, x, y, r, warmTint, isHeavy = false) {
+      const ry = isHeavy ? r * 1.3 : r * 1.06;
+
+      // Soft lower rim shadow
+      ctx.beginPath();
+      ctx.ellipse(x, y + ry * 0.25, r * 1.08, ry * 1.04, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(5, 10, 18, 0.4)';
+      ctx.fill();
+
+      // Refracted translucent body
+      const bodyGrad = ctx.createRadialGradient(
+        x - r * 0.28, y - ry * 0.28, r * 0.08,
+        x, y, ry * 1.06
+      );
+      bodyGrad.addColorStop(0, 'rgba(255, 255, 255, 0.58)');
+      bodyGrad.addColorStop(0.45, warmTint ? 'rgba(235, 208, 170, 0.3)' : 'rgba(182, 214, 232, 0.28)');
+      bodyGrad.addColorStop(0.84, 'rgba(20, 32, 48, 0.34)');
+      bodyGrad.addColorStop(1, 'rgba(255, 255, 255, 0.14)');
+
+      ctx.beginPath();
+      ctx.ellipse(x, y, r, ry, 0, 0, Math.PI * 2);
+      ctx.fillStyle = bodyGrad;
+      ctx.fill();
+
+      // Bottom inner refraction crescent
+      ctx.beginPath();
+      ctx.arc(x, y + ry * 0.16, r * 0.72, 0.25 * Math.PI, 0.75 * Math.PI);
+      ctx.strokeStyle = 'rgba(255, 245, 224, 0.35)';
+      ctx.lineWidth = Math.max(0.6, r * 0.16);
+      ctx.stroke();
+
+      // Crisp specular highlight
+      ctx.beginPath();
+      ctx.ellipse(x - r * 0.3, y - ry * 0.32, r * 0.28, ry * 0.18, -Math.PI / 4, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+      ctx.fill();
+    }
+
+    function animateRain() {
+      rainCtx.clearRect(0, 0, vw, vh);
+
+      // Draw static clinging edge micro-beads
+      for (const b of edgeBeads) {
+        drawRealisticDrop(rainCtx, b.x, b.y, b.r, b.tintWarm, false);
+      }
+
+      // Update & draw falling active drops with stick-slip gravity
+      for (let i = activeDrops.length - 1; i >= 0; i--) {
+        const d = activeDrops[i];
+
+        if (d.pauseTimer > 0) {
+          d.pauseTimer--;
+          d.vy *= 0.75;
+        } else {
+          d.vy = Math.min(d.maxSpeed, d.vy + (d.isHeavy ? 0.14 : 0.055));
+          d.y += d.vy;
+          d.x += Math.sin(d.y * 0.045 + d.phase) * (d.isHeavy ? 0.45 : 0.26);
+
+          // Random brief pause for authentic stick-slip motion
+          if (Math.random() < (d.isHeavy ? 0.008 : 0.018)) {
+            d.pauseTimer = 10 + Math.floor(Math.random() * 28);
+          }
+
+          // Gently carve tiny wet trails into the fog canvas underneath
+          if (!isCleared && d.vy > 0.45) {
+            eraseSoftCircle(d.x, d.y, d.r * 1.45, 0.22);
+          }
+        }
+
+        // Record translucent wet trail
+        d.trail.push({ x: d.x, y: d.y });
+        if (d.trail.length > (d.isHeavy ? 18 : 10)) d.trail.shift();
+
+        if (d.trail.length > 2) {
+          rainCtx.save();
+          rainCtx.beginPath();
+          rainCtx.moveTo(d.trail[0].x, d.trail[0].y);
+          for (let t = 1; t < d.trail.length; t++) {
+            rainCtx.lineTo(d.trail[t].x, d.trail[t].y);
+          }
+          rainCtx.strokeStyle = d.tintWarm
+            ? 'rgba(235, 214, 184, 0.16)'
+            : 'rgba(196, 222, 240, 0.14)';
+          rainCtx.lineWidth = Math.max(0.9, d.r * 0.42);
+          rainCtx.lineCap = 'round';
+          rainCtx.stroke();
+          rainCtx.restore();
+        }
+
+        drawRealisticDrop(rainCtx, d.x, d.y, d.r, d.tintWarm, d.isHeavy);
+
+        // Respawn or remove when off-screen
+        if (d.y > vh + 24) {
+          if (d.fromWipe) {
+            activeDrops.splice(i, 1);
+          } else {
+            activeDrops[i] = createDrop(Math.random() * vw, -20 - Math.random() * 80, false);
+          }
+        }
+      }
+
+      requestAnimationFrame(animateRain);
+    }
+
+    // Boot cleanly on load
+    window.addEventListener('resize', resizeAll);
+    window.onload = function () {
+      resizeAll();
+      animateRain();
+    };
+  </script>
+</body>
+</html>
